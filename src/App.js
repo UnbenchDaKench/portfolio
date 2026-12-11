@@ -1,17 +1,15 @@
-import logo from "./logo.svg";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import "./App.scss";
-import { createTheme, ThemeProvider, Box } from "@mui/material";
+import { createTheme, ThemeProvider } from "@mui/material";
 import Home from "./pages/home/Home";
 import About from "./pages/about/About";
 import Experience from "./pages/experience/Experience";
 import Projects from "./pages/projects/Projects";
 import Contact from "./pages/contact/Contact";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import LoadingSquares from "./components/loadingSquares/LoadingSquares";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 const theme = createTheme({
   palette: {
@@ -30,63 +28,46 @@ const theme = createTheme({
       body: "#869ba9",
     },
   },
+  typography: {
+    fontFamily: '"League Spartan", "Roboto", sans-serif',
+    button: {
+      textTransform: "none",
+      fontWeight: 700,
+    },
+  },
 });
 
 const routes = [
-  {
-    path: "/",
-    component: Home,
-  },
-  {
-    path: "/About",
-    component: About,
-  },
-  {
-    path: "/Experience",
-    component: Experience,
-  },
-  {
-    path: "/Projects",
-    component: Projects,
-  },
-  {
-    path: "/Contact",
-    component: Contact,
-  },
+  { path: "/", component: Home },
+  { path: "/About", component: About },
+  { path: "/Experience", component: Experience },
+  { path: "/Projects", component: Projects },
+  { path: "/Contact", component: Contact },
 ];
+
 const pageVariants = {
-  initial: {
-    opacity: 0,
-    y: 20,
-  },
-  animate: {
-    opacity: 1,
-    y: 0,
-  },
-  exit: {
-    opacity: 0,
-    y: -20,
-  },
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -12 },
 };
 
 const pageTransition = {
   type: "tween",
-  ease: "anticipate",
-  duration: 0.4,
+  ease: "easeOut",
+  duration: 0.28,
 };
 
 function AppContent() {
-  const [isHome, setIsHome] = useState(true);
   const location = useLocation();
 
   useEffect(() => {
-    setIsHome(location.pathname === "/");
-  }, [location]);
+    if (location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.pathname, location.hash]);
 
   return (
     <>
-      {!isHome && <Navbar />}
-      {isHome && <LoadingSquares />}
+      <Navbar />
       <AnimatePresence mode="wait">
         <motion.div
           key={location.pathname}
@@ -95,30 +76,30 @@ function AppContent() {
           exit="exit"
           variants={pageVariants}
           transition={pageTransition}
+          style={{ width: "100%" }}
         >
           <Routes location={location}>
-            {routes.map((route, index) => (
-              <Route
-                key={index}
-                path={route.path}
-                element={<route.component />}
-              />
+            {routes.map((route) => (
+              <Route key={route.path} path={route.path} element={<route.component />} />
             ))}
           </Routes>
         </motion.div>
       </AnimatePresence>
-      {!isHome && <Footer />}
+      <Footer />
     </>
   );
 }
+
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <div className="App">
-        <Router>
-          <AppContent />
-        </Router>
-      </div>
+      <MotionConfig reducedMotion="user">
+        <div className="App">
+          <Router>
+            <AppContent />
+          </Router>
+        </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

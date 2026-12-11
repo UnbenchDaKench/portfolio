@@ -1,65 +1,17 @@
-import React, { useEffect, useState } from "react";
-import {
-  AppBar,
-  Toolbar,
-  IconButton,
-  Box,
-  Button,
-  Drawer,
-} from "@mui/material";
+import React, { useState } from "react";
+import { AppBar, Toolbar, IconButton, Box, Button, Drawer, Typography } from "@mui/material";
 import { Link, useLocation } from "react-router-dom";
 import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import SocialIcons from "../socialIcons/SocialIcons";
-import { motion, AnimatePresence } from "framer-motion";
+import { font } from "../pageFrame/styles";
+import { profile } from "../../data/profile";
 
-const pages = ["Home", "About", "Experience", "Projects", "Contact"];
+const pages = ["Home", "About", "Experience", "Projects"];
 
-const navItemVariants = {
-  hidden: { opacity: 0, y: -10 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.3,
-    },
-  }),
-  hover: {
-    scale: 1.05,
-    transition: { duration: 0.2 },
-  },
-};
-
-const drawerVariants = {
-  closed: {
-    x: "-100%",
-    transition: {
-      type: "spring",
-      stiffness: 300,
-      damping: 30,
-    },
-  },
-  open: {
-    x: 0,
-    transition: {
-      type: "spring",
-      stiffness: 300,
-      damping: 30,
-    },
-  },
-};
-
-const drawerItemVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: (i) => ({
-    opacity: 1,
-    x: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.3,
-    },
-  }),
-};
+function pathFor(page) {
+  return page === "Home" ? "/" : `/${page}`;
+}
 
 function Navbar(props) {
   const { window } = props;
@@ -69,182 +21,205 @@ function Navbar(props) {
   const handleDrawerToggle = () => {
     setMobileOpen((prevState) => !prevState);
   };
-  
-  useEffect(() => {}, []);
+
+  const isActive = (page) => location.pathname === pathFor(page);
+  const contactActive = location.pathname === "/Contact";
+
   const drawer = (
     <Box
-      component={motion.div}
-      variants={drawerVariants}
-      initial="closed"
-      animate="open"
-      exit="closed"
       onClick={handleDrawerToggle}
       sx={{
-        textAlign: "center",
+        textAlign: "left",
         backgroundColor: "primary.main",
         height: "100%",
-        color: "secondary.main",
-        pt: 4,
+        px: 3,
+        pt: 3,
+        display: "flex",
+        flexDirection: "column",
+        gap: 0.5,
       }}
     >
-      {pages.map((page, index) => (
-        <motion.div
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+        <Typography sx={{ color: "tertiary.main", fontFamily: font, fontWeight: 800, fontSize: "1.25rem" }}>
+          {profile.name}
+        </Typography>
+        <IconButton aria-label="Close menu" sx={{ color: "secondary.main" }}>
+          <CloseIcon />
+        </IconButton>
+      </Box>
+      {pages.map((page) => (
+        <Button
           key={page}
-          custom={index}
-          initial="hidden"
-          animate="visible"
-          variants={drawerItemVariants}
+          component={Link}
+          to={pathFor(page)}
+          sx={{
+            justifyContent: "flex-start",
+            color: isActive(page) ? "tertiary.main" : "secondary.main",
+            fontFamily: font,
+            fontWeight: 700,
+            fontSize: "1.15rem",
+            py: 1.2,
+          }}
         >
-          <Link
-            style={{ textDecoration: "none", width: "100%" }}
-            to={page === "Home" ? "/" : "/" + page}
-          >
+          {page}
+        </Button>
+      ))}
+      <Button
+        component={Link}
+        to="/Contact"
+        variant="contained"
+        sx={{
+          mt: 2,
+          backgroundColor: "tertiary.main",
+          color: "#0A1828",
+          fontFamily: font,
+          fontWeight: 800,
+          borderRadius: "999px",
+          "&:hover": { backgroundColor: "tertiary.dark" },
+        }}
+      >
+        Get in touch
+      </Button>
+      <Box sx={{ mt: 3 }}>
+        <SocialIcons />
+      </Box>
+    </Box>
+  );
+
+  const container = window !== undefined ? () => window().document.body : undefined;
+
+  return (
+    <AppBar
+      component="header"
+      elevation={0}
+      sx={{
+        zIndex: 10,
+        backgroundColor: "rgba(10, 24, 40, 0.92)",
+        backdropFilter: "blur(12px)",
+        borderBottom: "1px solid rgba(191, 161, 129, 0.18)",
+      }}
+    >
+      <Toolbar
+        sx={{
+          minHeight: "64px !important",
+          maxWidth: 1120,
+          width: "100%",
+          mx: "auto",
+          px: { xs: 2, sm: 4 },
+          gap: 1,
+          textAlign: "left",
+        }}
+      >
+        <IconButton
+          edge="start"
+          color="inherit"
+          aria-label="Open menu"
+          onClick={handleDrawerToggle}
+          sx={{ display: { md: "none" }, color: "secondary.main" }}
+        >
+          <MenuIcon />
+        </IconButton>
+
+        <Typography
+          component={Link}
+          to="/"
+          sx={{
+            color: "tertiary.main",
+            fontFamily: font,
+            fontWeight: 800,
+            fontSize: { xs: "1.15rem", sm: "1.3rem" },
+            letterSpacing: "-0.03em",
+            textDecoration: "none",
+            mr: { md: 3 },
+          }}
+        >
+          Abiodun
+        </Typography>
+
+        <Box
+          component="nav"
+          aria-label="Primary"
+          sx={{
+            display: { xs: "none", md: "flex" },
+            alignItems: "center",
+            gap: 0.5,
+            flexGrow: 1,
+          }}
+        >
+          {pages.map((page) => (
             <Button
-              component={motion.button}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              key={page}
+              component={Link}
+              to={pathFor(page)}
+              aria-current={isActive(page) ? "page" : undefined}
               sx={{
-                my: 2,
-                color: "secondary.main",
-                display: "block",
-                textAlign: "center",
-                width: "100%",
-                fontFamily: "League Spartan",
-                fontWeight: "600",
+                color: isActive(page) ? "tertiary.main" : "secondary.main",
+                fontFamily: font,
+                fontWeight: 700,
+                position: "relative",
+                "&::after": isActive(page)
+                  ? {
+                      content: '""',
+                      position: "absolute",
+                      bottom: 6,
+                      left: "50%",
+                      transform: "translateX(-50%)",
+                      width: "55%",
+                      height: "2px",
+                      backgroundColor: "tertiary.main",
+                    }
+                  : {},
               }}
             >
               {page}
             </Button>
-          </Link>
-        </motion.div>
-      ))}
-    </Box>
-  );
+          ))}
+        </Box>
 
-  const container =
-    window !== undefined ? () => window().document.body : undefined;
+        <Box sx={{ flexGrow: { xs: 1, md: 0 } }} />
 
-  return (
-    <>
-      <AppBar
-        component={motion.nav}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        className="navbar"
-        id="navbar"
-        sx={{
-          zIndex: "3",
-          height: "64px",
-        }}
-      >
-        <Toolbar
-          disableGutters
+        <Button
+          component={Link}
+          to="/Contact"
+          aria-current={contactActive ? "page" : undefined}
+          variant="contained"
           sx={{
-            display: "flex",
-            justifyContent: "space-between",
+            display: { xs: "none", sm: "inline-flex" },
+            backgroundColor: "tertiary.main",
+            color: "#0A1828",
+            fontFamily: font,
+            fontWeight: 800,
+            borderRadius: "999px",
+            px: 2.2,
+            boxShadow: "none",
+            "&:hover": { backgroundColor: "tertiary.dark", boxShadow: "none" },
           }}
         >
-          <IconButton
-            component={motion.button}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            size="large"
-            edge="start"
-            color="inherit"
-            aria-label="open-drawer"
-            onClick={handleDrawerToggle}
-            sx={{
-              mr: 2,
-              display: {
-                md: "none",
-              },
-            }}
-          >
-            <MenuIcon sx={{ color: "secondary.main" }} />
-          </IconButton>
+          Get in touch
+        </Button>
 
-          <Box
-            component={motion.div}
-            initial="hidden"
-            animate="visible"
-            sx={{
-              flexGrow: "1",
-              display: {
-                xs: "none",
-                md: "flex",
-              },
-              ml: "10%",
-              gap: {
-                md: "10px",
-              },
-            }}
-          >
-            {pages.map((page, index) => {
-              const isActive = location.pathname === (page === "Home" ? "/" : "/" + page);
-              return (
-                <motion.div
-                  key={page}
-                  custom={index}
-                  variants={navItemVariants}
-                  whileHover="hover"
-                >
-                  <Link
-                    style={{ textDecoration: "none" }}
-                    to={page === "Home" ? "/" : "/" + page}
-                  >
-                    <Button
-                      component={motion.button}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      sx={{
-                        my: 2,
-                        color: isActive ? "tertiary.main" : "secondary.main",
-                        display: "block",
-                        textAlign: "center",
-                        fontFamily: "League Spartan",
-                        fontWeight: "600",
-                        position: "relative",
-                        "&::after": isActive
-                          ? {
-                              content: '""',
-                              position: "absolute",
-                              bottom: 0,
-                              left: "50%",
-                              transform: "translateX(-50%)",
-                              width: "60%",
-                              height: "2px",
-                              backgroundColor: "tertiary.main",
-                            }
-                          : {},
-                      }}
-                    >
-                      {page}
-                    </Button>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </Box>
+        <Box sx={{ display: { xs: "none", md: "flex" } }}>
           <SocialIcons />
-        </Toolbar>
-      </AppBar>
+        </Box>
+      </Toolbar>
       <Drawer
         container={container}
         variant="temporary"
         open={mobileOpen}
         onClose={handleDrawerToggle}
-        ModalProps={{
-          keepMounted: true,
-        }}
+        ModalProps={{ keepMounted: true }}
         sx={{
           display: { xs: "block", md: "none" },
-          "& .MuiDrawer-paper": { boxSizing: "border-box", width: 240 },
+          "& .MuiDrawer-paper": {
+            boxSizing: "border-box",
+            width: 280,
+            backgroundColor: "primary.main",
+          },
         }}
       >
-        <AnimatePresence>{mobileOpen && drawer}</AnimatePresence>
+        {drawer}
       </Drawer>
-    </>
+    </AppBar>
   );
 }
 

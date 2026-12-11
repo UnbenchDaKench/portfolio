@@ -1,44 +1,36 @@
-export const Skills = [
-    "Java",
-    "C#",
-    "TypeScript",
-    "Javascript",
-    "Python",
-    "SQL",
-    "Springboot",
-    ".NET Core",
-    "ASP.NET",
-    "NodeJs",
-    "Express",
-    "Django",
-    "REST",
-    "GraphQL",
-    "Microservices",
-    "Angular",
-    "React",
-    "Vue",
-    "HTML",
-    "CSS/SCSS",
-    "SQL Server",
-    "PostgreSQL",
-    "MongoDB",
-    "DynamoDB",
-    "NoSQL",
-    "AWS",
-    "Azure",
-    "IBM Cloud",
-    "Docker",
-    "CI/CD",
-    "Kafka",
-    "RabbitMQ",
-    "Maven",
-    "Git",
-    "GitHub",
-    "SAST",
-    "DAST",
-    "Unit Testing",
-    "Secure Coding",
-    "Agile/Scrum",
-    "Framer Motion",
-    "C"
-]
+export const SkillGroups = [
+  {
+    label: "Languages",
+    items: ["Java", "C#", "TypeScript", "Javascript", "Python", "SQL", "C"],
+  },
+  {
+    label: "Backend",
+    items: ["Springboot", ".NET Core", "ASP.NET", "NodeJs", "Express", "Django"],
+  },
+  {
+    label: "Frontend",
+    items: ["Angular", "React", "Vue", "HTML", "CSS/SCSS", "Framer Motion"],
+  },
+  {
+    label: "APIs & systems",
+    items: ["REST", "GraphQL", "Microservices"],
+  },
+  {
+    label: "Databases",
+    items: ["SQL Server", "PostgreSQL", "MongoDB", "DynamoDB", "NoSQL"],
+  },
+  {
+    label: "Cloud & delivery",
+    items: ["AWS", "Azure", "IBM Cloud", "Docker", "CI/CD", "Maven", "Git", "GitHub"],
+  },
+  {
+    label: "Messaging",
+    items: ["Kafka", "RabbitMQ"],
+  },
+  {
+    label: "Security & practice",
+    items: ["SAST", "DAST", "Unit Testing", "Secure Coding", "Agile/Scrum"],
+  },
+];
+
+export const Skills = SkillGroups.flatMap((group) => group.items);

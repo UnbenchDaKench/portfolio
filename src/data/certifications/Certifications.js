@@ -1,5 +1,10 @@
 export const Certifications = [
     {
+        name: "CompTIA Security+",
+        acquired: "March 24, 2026",
+        expiration: "March 24, 2029",
+    },
+    {
         name: "AWS Certified Developer - Associate",
         acquired: "June 14, 2024",
         expiration: "June 14, 2027",

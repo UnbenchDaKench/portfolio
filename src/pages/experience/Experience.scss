@@ -1,18 +1,4 @@
 .experience-page {
-  padding-top: 64px;
-  min-height: calc(100vh - 64px);
-  width: 100vw;
-  font-family: League Spartan;
-}
-
-.key-skills {
-  scrollbar-width: thin;
-  scrollbar-color: #bfa181 transparent;
-}
-
-.skills-list::before{
-    color: #BFA181;
-    content: "▹ ";
-    left: 0;
-    position: absolute;
+  width: 100%;
+  font-family: "League Spartan", sans-serif;
 }

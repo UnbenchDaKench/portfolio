@@ -2,30 +2,24 @@ import { Box } from '@mui/material';
 import React from 'react'
 import { motion } from "framer-motion";
 
-function DroppingImage({image}) {
+function DroppingImage({ image, alt = "" }) {
   return (
     <Box
       component={motion.div}
       whileHover={{ scale: 1.05, rotate: 2 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       sx={{
-        width: {
-          xs: "15em"
-        },
-        height: {
-          xs: "20em"
-        },
-        mb: "0.3em",
-        ml: {
-          lg: "1em"
-        },
+        width: { xs: "16rem", sm: "18rem" },
+        height: { xs: "20rem", sm: "24rem" },
         overflow: "hidden",
-        borderRadius: "25%",
+        borderRadius: "18%",
+        border: "1px solid rgba(191, 161, 129, 0.35)",
       }}
     >
       <Box
         component={motion.img}
         src={image}
+        alt={alt}
         whileHover={{ scale: 1.1 }}
         transition={{ duration: 0.3 }}
         sx={{
@@ -33,8 +27,7 @@ function DroppingImage({image}) {
           height: "100%",
           objectFit: "cover",
           objectPosition: "center",
-          imageRendering: "crisp-edges",
-          borderRadius: "25%",
+          borderRadius: "18%",
         }}
       />
     </Box>

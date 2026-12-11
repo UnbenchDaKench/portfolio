@@ -1,95 +1,109 @@
-import React, { useState } from 'react'
-import { Box, Tabs, Tab } from '@mui/material'
-import { ExperienceList } from '../../data/experience/Experience'
-import TabPanel from '../../components/tabPanel/TabPanel';
-import { motion, AnimatePresence } from 'framer-motion';
-
-const tabVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.3,
-    },
-  }),
-};
+import { Box, Typography } from "@mui/material";
+import { ExperienceList } from "../../data/experience/Experience";
+import { bodySx, font, panelSx } from "../../components/pageFrame/styles";
 
 function ExperienceSection() {
-  const [tab, setTab] = useState(0);
-
-  const handleTabChange = (event, newTab) => {
-    setTab(newTab);
-  };
-  
   return (
-    <Box
-      component={motion.div}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      sx={{
-        width: "100%",
-        maxWidth: {
-          xs: "90%",
-          lg: "100%"
-        },
-        minWidth: 0,
-        ml: {
-          xs: "5%",
-        }
-      }}
-    >
-      <Tabs
-        component={motion.div}
-        value={tab}
-        onChange={handleTabChange}
-        variant="scrollable"
-        scrollButtons="auto"
-        aria-label="work experience tabs"
-        TabIndicatorProps={{
-          style: {
-            backgroundColor: "#BFA181",
-            color: "#178582"
-          }
-        }}
-        sx={{
-          maxWidth: "100%",
-          "& .MuiTab-root": {
-            transition: "all 0.3s ease",
-          },
-        }}
-      >
-        {ExperienceList.map((experience, index) => (
-          <Tab
-            key={index}
-            label={experience.company}
-            component={motion.div}
-            custom={index}
-            variants={tabVariants}
-            initial="hidden"
-            animate="visible"
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      {ExperienceList.map((experience) => {
+        const isCurrent = experience.date.toLowerCase().includes("present");
+
+        return (
+          <Box
+            key={`${experience.company}-${experience.date}`}
             sx={{
-              color: "text.body",
-              fontFamily: "League Spartan",
-              fontWeight: "900",
-              "&.Mui-selected": {
-                color: "secondary.main"
-              }
+              ...panelSx,
+              p: { xs: 2.25, md: 3 },
+              borderLeft: isCurrent ? "3px solid #BFA181" : "1px solid rgba(191, 161, 129, 0.22)",
             }}
-          />
-        ))}
-      </Tabs>
-      <AnimatePresence mode="wait">
-        {ExperienceList.map((experience, index) => (
-          <TabPanel key={index} value={tab} index={index} experience={experience}>
-            {experience.Responsibilities}
-          </TabPanel>
-        ))}
-      </AnimatePresence>
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: { xs: "column", md: "row" },
+                justifyContent: "space-between",
+                gap: 1,
+                alignItems: { sm: "baseline" },
+              }}
+            >
+              <Box>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.25, flexWrap: "wrap" }}>
+                  <Typography
+                    component="h3"
+                    sx={{
+                      m: 0,
+                      color: "tertiary.main",
+                      fontFamily: font,
+                      fontWeight: 800,
+                      fontSize: { xs: "1.25rem", md: "1.45rem" },
+                      letterSpacing: "-0.02em",
+                    }}
+                  >
+                    {experience.role}
+                  </Typography>
+                  {isCurrent && (
+                    <Box
+                      component="span"
+                      sx={{
+                        px: 1,
+                        py: 0.2,
+                        borderRadius: "999px",
+                        backgroundColor: "rgba(23, 133, 130, 0.2)",
+                        color: "secondary.main",
+                        fontFamily: font,
+                        fontWeight: 800,
+                        fontSize: "0.72rem",
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Current
+                    </Box>
+                  )}
+                </Box>
+                <Typography
+                  sx={{ m: 0, mt: 0.4, color: "#d7e3ea", fontFamily: font, fontWeight: 700, fontSize: "1.05rem" }}
+                >
+                  {experience.company}
+                </Typography>
+              </Box>
+              <Typography
+                sx={{
+                  m: 0,
+                  color: "secondary.main",
+                  fontFamily: font,
+                  fontWeight: 700,
+                  fontSize: "0.92rem",
+                }}
+              >
+                {experience.date}
+              </Typography>
+            </Box>
+            <Box
+              component="ul"
+              sx={{
+                m: 0,
+                mt: 1.75,
+                pl: 2.2,
+                "& li": {
+                  ...bodySx,
+                  mb: 1,
+                  pl: 0.4,
+                },
+                "& li::marker": {
+                  color: "#BFA181",
+                },
+              }}
+            >
+              {experience.Responsibilities.map((responsibility) => (
+                <li key={responsibility}>{responsibility}</li>
+              ))}
+            </Box>
+          </Box>
+        );
+      })}
     </Box>
-  )
+  );
 }
 
-export default ExperienceSection
+export default ExperienceSection;

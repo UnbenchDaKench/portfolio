@@ -29,23 +29,27 @@ function SocialIcons() {
       }}
     >
       <IconButton
-        component={motion.button}
+        component={motion.a}
+        href="https://github.com/unbenchdakench"
+        target="_blank"
+        rel="noopener noreferrer"
         variants={iconVariants}
         whileHover="hover"
         whileTap="tap"
         sx={{ color: "secondary.main" }}
-        onClick={() => window.open("https://github.com/unbenchdakench", "_blank")}
         aria-label="GitHub"
       >
         <GitHubIcon />
       </IconButton>
       <IconButton
-        component={motion.button}
+        component={motion.a}
+        href="https://linkedin.com/in/abiodun-oladoyin"
+        target="_blank"
+        rel="noopener noreferrer"
         variants={iconVariants}
         whileHover="hover"
         whileTap="tap"
-        sx={{ color: "secondary.main", mr: "1em" }}
-        onClick={() => window.open("https://linkedin.com/in/abiodun-oladoyin", "_blank")}
+        sx={{ color: "secondary.main" }}
         aria-label="LinkedIn"
       >
         <LinkedInIcon />
