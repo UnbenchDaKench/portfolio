@@ -5,6 +5,11 @@
   font-family: League Spartan;
 }
 
+.key-skills {
+  scrollbar-width: thin;
+  scrollbar-color: #bfa181 transparent;
+}
+
 .skills-list::before{
     color: #BFA181;
     content: "▹ ";

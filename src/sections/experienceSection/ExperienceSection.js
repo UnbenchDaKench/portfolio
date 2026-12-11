@@ -30,10 +30,12 @@ function ExperienceSection() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       sx={{
+        width: "100%",
         maxWidth: {
           xs: "90%",
           lg: "100%"
         },
+        minWidth: 0,
         ml: {
           xs: "5%",
         }
@@ -53,6 +55,7 @@ function ExperienceSection() {
           }
         }}
         sx={{
+          maxWidth: "100%",
           "& .MuiTab-root": {
             transition: "all 0.3s ease",
           },

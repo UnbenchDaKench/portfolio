@@ -146,13 +146,16 @@ function Experience() {
             xl: "5%"
           },
           height: {
-            md: "100%",
+            md: "calc(100vh - 64px)",
           },
+          top: { md: "64px" },
           position: { md: "fixed" },
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           alignItems: "center",
+          pt: { md: 2 },
+          overflow: { md: "hidden" },
         }}
       >
         <Typography
@@ -192,11 +195,13 @@ function Experience() {
             sx={{
               display: "flex",
               justifyContent: "center",
-              alignItems: "center",
+              alignItems: "flex-start",
               width: { xs: "18em" },
               ml: { xs: "2.5%" },
               backgroundColor: "primary.main",
               padding: "1em",
+              maxHeight: { md: "calc(100vh - 160px)" },
+              overflowY: { md: "auto" },
             }}
           >
             <List
@@ -325,13 +330,12 @@ function Experience() {
               xs: "5%",
             },
             width: {
+              xs: "100%",
               md: "90%",
               xl: "70%"
             },
-            // ml: {
-            //   md: "40%"
-            // }
-            justifySelf: "center",
+            maxWidth: "100%",
+            minWidth: 0,
           }}
         >
           <Typography
