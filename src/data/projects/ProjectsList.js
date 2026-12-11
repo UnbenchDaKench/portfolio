@@ -1,22 +1,22 @@
 import TopNotchLocs from "../../images/TopNotchLocks.png";
-import WorldShutters from "../../images/WorldShutters.png";
 import Sarcina from "../../images/Sarcina.png";
 import KingBlackVIP from "../../images/KingBlackVIP.png";
+import HustleBelieveAchieve from "../../images/HustleBelieveAchieve.png";
 
 export const ProjectsList = [
     {
         id: 1,
-        name: "Top Notch Locs",
-        image: TopNotchLocs,
-        link: "https://top-notch-locs.netlify.app/",
-        category: "concepts"
+        name: "Hustle Believe Achieve",
+        image: HustleBelieveAchieve,
+        link: "https://hustle-believe-achieve.netlify.app/",
+        category: "comissions"
     },
     {
         id: 2,
-        name: "World Shutters",
-        image: WorldShutters,
-        link: "https://world-shutters-photography.netlify.app/",
-        category: "concepts"
+        name: "Lux Vip Tours",
+        image: KingBlackVIP,
+        link: "https://luxviptours.netlify.app",
+        category: "comissions"
     },
     {
         id: 3,
@@ -27,9 +27,9 @@ export const ProjectsList = [
     },
     {
         id: 4,
-        name: "King Black VIP",
-        image: KingBlackVIP,
-        link: "https://luxviptours.netlify.app",
-        category: "comissions"
+        name: "Top Notch Locs",
+        image: TopNotchLocs,
+        link: "https://top-notch-locs.netlify.app/",
+        category: "concepts"
     }
 ]
