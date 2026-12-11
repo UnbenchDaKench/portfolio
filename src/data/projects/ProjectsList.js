@@ -29,7 +29,7 @@ export const ProjectsList = [
         id: 4,
         name: "King Black VIP",
         image: KingBlackVIP,
-        link: "https://kingblackvip.com",
+        link: "https://luxviptours.netlify.app",
         category: "comissions"
     }
 ]
